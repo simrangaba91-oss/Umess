@@ -2,10 +2,10 @@
 
 UMess is a Python Flask and SQLite web application for the Chitkara University hostel mess. It shows the real weekly mess menu and NGH Hostel mess timings, and allows students to review dishes anonymously.
 
-**Student1:** Simran Gaba 
-**Student2:** Piya Goyal 
-**Roll Number of student 1:** 2610994024 
-**Roll Number of student 2:** 2610994022
+**Student1:**  Simran Gaba 
+**Student2:**  Piya Goyal 
+**Roll Number of student 1:**  2610994024 
+**Roll Number of student 2:**  2610994022
 **University:** Chitkara University, Punjab
 
 ## Features
