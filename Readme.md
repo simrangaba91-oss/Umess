@@ -93,6 +93,42 @@ http://127.0.0.1:5000
 
 Students register first with their Student ID and must save the recovery code shown at registration. It is needed if they forget their password.
 
+## Database Backup
+
+The website data is stored in the SQLite database file `umess.db`.
+This file contains student accounts, manager accounts, reviews,
+notifications and complaints, so it is not uploaded to GitHub.
+
+To back up the database, run this command in the UMess folder:
+
+```bash
+python3 app.py backup
+```
+
+The backup is saved in the `backups/` folder with the date and time
+in its name, for example:
+
+```text
+backups/umess-backup-20261212-233000.db
+```
+
+The latest 10 backups are kept automatically.
+
+Mess Management can also create a backup from the website using the
+"Back Up Database Now" button in the Mess Management section.
+
+### Restore a Backup
+
+1. Stop the website with `Ctrl + C`.
+2. Copy the backup file you want to restore.
+3. Rename the copy to `umess.db` and place it in the UMess folder,
+   replacing the current `umess.db`.
+4. Start the website again:
+
+```bash
+python3 app.py
+```
+
 ## Mess Timings
 
 ### All Working Days
