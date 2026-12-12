@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UMess — Your Smart Mess Companion</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head><body>
+<header class="top">
+  <a class="logo" href="#home"><span>U</span> UMESS <small>YOUR SMART MESS COMPANION</small></a>
+  <nav aria-label="Main navigation">
+    <a href="#home">Home</a><a href="#menu">Menu</a><a href="#schedule">Schedule</a>
+    <a href="#reviews">Reviews</a><a href="#notifications">Notifications <span id="unreadBadge" class="badge" hidden>0</span></a>
+    <a href="#manager">Mess Management</a><a href="#login" id="loginLink">Student Login</a>
+  </nav>
+</header>
+<main class="wrap" id="home">
+  <p id="globalError" class="alert" role="alert" hidden></p>
+  <p id="globalOk" class="ok" role="status" hidden></p>
+  <section class="hero" aria-label="Welcome">
+    <div class="hero-copy">
+      <p class="pill"><span class="dot" aria-hidden="true"></span> <span id="messClock">Checking the mess clock…</span></p>
+      <h1>Hi, Student.<br>What's <em>cooking</em> today?</h1>
+      <p>Chitkara University Hostel Mess — see today's menu with ingredients and masalas, check the meal schedule, and review every dish anonymously. Your name is never shown with a review.</p>
+      <p><a class="btn" href="#menu">See Today's Menu</a> <a class="btn ghost" href="#reviews">Write a Review</a></p>
+      <div class="stats">
+        <div><b id="statDishes">—</b><span>dishes today</span></div>
+        <div><b>4</b><span>meals a day</span></div>
+        <div><b id="statReviews">—</b><span>student reviews</span></div>
+        <div><b>100%</b><span>anonymous</span></div>
+      </div>
+    </div>
+    <img class="hero-img" src="/static/images/thali.jpg" alt="Indian thali with dal, sabzi, rice and chapati">
+  </section>
+  <div class="cards">
+    <article class="card"><h3>🍽️ Today's Menu</h3><p>Breakfast, lunch, snacks &amp; dinner with timings and full ingredients.</p><b id="cardDishes">— dishes</b></article>
+    <article class="card"><h3>🕐 Meal Schedule</h3><p>What will be made, and when — the full day and week at a glance.</p><b id="cardTimings">NGH Hostel Mess timings</b></article>
+    <article class="card"><h3>⭐ Student Reviews</h3><p>Anonymous reviews from students. Tap Agree if you feel the same.</p><b id="cardReviews">— reviews</b></article>
+    <article class="card"><h3>🔔 Mess Management</h3><p>The mess team updates the menu and is alerted about badly reviewed items.</p><b id="cardFlagged">— flagged</b></article>
+  </div>
+  <section id="schedule" aria-labelledby="scheduleH">
+    <p class="kicker">Schedule</p><h2 id="scheduleH">What will be made, and when</h2>
+    <p class="muted">This week at a glance — main lunch and dinner dishes. Tap a day in the menu below for the full list.</p>
+    <h3>NGH Hostel Mess Timings</h3>
+    <div id="timingSets" class="muted">Loading timings…</div>
+    <div id="scheduleGrid" class="schedule"></div>
+  </section>
+  <section id="menu" aria-labelledby="menuH">
+    <p class="kicker">Today's Menu · Chitkara University Mess Menu</p><h2 id="menuH">On the plate</h2>
+    <p class="muted">The real weekly mess menu, stored in the database — mess management can add, edit or delete dishes and it stays saved. Timings shown are for the selected day: working-day timings Mon–Fri, holiday timings on Saturday &amp; Sunday.</p>
+    <p class="muted"><small>Ingredients shown are basic and indicative, worked out from the dish name so allergy labels work — they are not the mess's exact recipe.</small></p>
+    <div class="tabs" role="tablist" aria-label="Day of week" id="dayTabs"></div>
+    <div class="row">
+      <label>Search dishes <input id="menuSearch" type="search" placeholder="e.g. paneer" aria-label="Search dishes"></label>
+      <label>Meal <select id="mealFilter" aria-label="Filter by meal"><option value="">All meals</option><option>Breakfast</option><option>Lunch</option><option>Snacks</option><option>Dinner</option></select></label>
+      <button class="btn" id="menuSearchBtn" type="button">Search</button>
+    </div>
+    <div id="menuList"></div>
+    <div class="muted"><h3>Please note</h3><ul id="menuNotes"></ul></div>
+  </section>
+  <section aria-labelledby="leaderH">
+    <p class="kicker">Dish Leaderboard</p><h2 id="leaderH">Loved most, needs work</h2>
+    <p class="muted">Calculated live from student reviews in the database (average = total stars ÷ number of ratings). New ratings change this leaderboard.</p>
+    <img class="side-img" src="/static/images/paneer.jpg" alt="Paneer dish in a bowl with cream and coriander">
+    <div id="leaderboard"></div>
+    <h3>Weekly leaderboard (last 7 days)</h3><div id="weeklyBoard"></div>
+    <p id="leaderNote" class="muted"></p>
+  </section>
+  <section id="login" aria-labelledby="loginH">
+    <p class="kicker">Student Login</p><h2 id="loginH">Anonymous reviews</h2>
+    <p class="muted">Register once with your Student ID, then login. Every review shows only as “Anonymous student”.</p>
+    <div id="authForms">
+      <form id="registerForm"><h3>Register</h3>
+        <label>Your name <input name="name" required autocomplete="name"></label>
+        <label>Student ID / Roll Number <input name="student_id" required></label>
+        <label>Password (at least 6 characters) <input name="password" type="password" required autocomplete="new-password"></label>
+        <label class="check"><input type="checkbox" required> I am a student of this mess</label>
+        <button class="btn" type="submit">Register</button></form>
+      <form id="loginForm"><h3>Login</h3>
+        <label>Student ID / Roll Number <input name="student_id" required></label>
+        <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+        <button class="btn" type="submit">Login as Student</button></form>
+      <form id="resetForm"><h3>Forgot password?</h3>
+        <p class="muted">Enter your Student ID, the recovery code you were shown when you
+        registered, and a new password. A Student ID alone cannot reset a password.
+        If you lost your recovery code, ask mess management to issue a new one.</p>
+        <label>Student ID <input name="student_id" required></label>
+        <label>Recovery code <input name="recovery_code" required placeholder="e.g. ABCD-2345-EFGH" autocomplete="off"></label>
+        <label>New password <input name="password" type="password" required autocomplete="new-password"></label>
+        <button class="btn ghost" type="submit">Reset Password</button></form>
+      <p id="recoveryBox" class="ok" role="status" hidden></p>
+    </div>
+    <div id="loggedInBox" hidden>
+      <p><b id="loggedInText"></b> Your reviews will appear as “Anonymous student”.</p>
+      <button class="btn ghost" id="logoutBtn" type="button">Logout</button>
+      <h3>My feedback history</h3><div id="profileBox" class="muted">Loading…</div>
+    </div>
+  </section>
+  <section id="reviews" aria-labelledby="reviewsH">
+    <img class="side-img" src="/static/images/paratha.jpg" alt="Aloo paratha with curd">
+    <p class="kicker">Student Reviews</p><h2 id="reviewsH">Rate today's food</h2>
+    <p class="muted">Login as a student to write a review. Others tap Agree if they feel the same (one Agree per student). Reviews are saved in the database and stay after refresh.</p>
+    <form id="reviewForm">
+      <label>Choose dish <select name="dish" id="dishSelect" required></select></label>
+      <label>Meal <select name="meal"><option>Breakfast</option><option selected>Lunch</option><option>Snacks</option><option>Dinner</option></select></label>
+      <fieldset><legend>Your rating</legend><div id="starPicker" role="radiogroup" aria-label="Star rating"></div></fieldset>
+      <label>Hygiene / cleanliness rating (1–5) <input name="hygiene" type="number" min="1" max="5" value="4"></label>
+      <label>Your review (anonymous) <textarea name="text" rows="3" required placeholder="e.g. Dal was too salty today, rice was good."></textarea></label>
+      <button class="btn" type="submit">Post Anonymous Review</button>
+    </form>
+    <h3>From Students</h3>
+    <div class="row">
+      <label>Sort <select id="reviewSort"><option value="newest">Newest first</option><option value="agreed">Most agreed</option><option value="lowest">Lowest rated</option></select></label>
+      <label>Meal <select id="reviewMeal"><option value="">All meals</option><option>Breakfast</option><option>Lunch</option><option>Snacks</option><option>Dinner</option></select></label>
+      <label>Date <input id="reviewDate" type="date"></label>
+      <button class="btn ghost" id="reviewFilterBtn" type="button">Filter Reviews</button>
+    </div>
+    <div id="reviewList"></div>
+  </section>
+  <section aria-labelledby="complaintH">
+    <p class="kicker">Food Quality</p><h2 id="complaintH">Complaint, waste &amp; attendance</h2>
+    <form id="complaintForm"><h3>Report a food-quality problem</h3>
+      <label>Category <select name="category"><option value="undercooked">Undercooked</option><option value="taste">Taste</option><option value="hygiene">Hygiene</option><option value="other">Other</option></select></label>
+      <label>Dish <input name="dish" list="dishList" placeholder="e.g. Rajmah Raseela"></label><datalist id="dishList"></datalist>
+      <label>Details <textarea name="text" rows="2" required></textarea></label>
+      <button class="btn" type="submit">Submit Complaint</button></form>
+    <div id="complaintList" class="muted"></div>
+    <form id="wasteForm"><h3>Food waste / shortage</h3>
+      <label>Type <select name="kind"><option value="leftover">Too much leftover food</option><option value="shortage">Food shortage</option></select></label>
+      <label>Meal <select name="meal"><option>Breakfast</option><option>Lunch</option><option>Snacks</option><option>Dinner</option></select></label>
+      <label>Details <input name="details" placeholder="e.g. Lots of rice left over"></label>
+      <button class="btn ghost" type="submit">Report Waste / Shortage</button></form>
+    <form id="attendanceForm"><h3>I plan to eat</h3>
+      <label>Date <input type="date" name="date" id="attDate" required></label>
+      <label>Meal <select name="meal"><option>Breakfast</option><option>Lunch</option><option>Snacks</option><option>Dinner</option></select></label>
+      <button class="btn ghost" type="submit">I Plan To Eat This Meal</button>
+      <p class="muted" id="attendanceCounts"></p></form>
+    <form id="suggestionForm"><h3>Suggest a dish for next week</h3>
+      <label>Dish <input name="dish" required placeholder="e.g. Masala Dosa"></label>
+      <label>Why? <input name="reason" placeholder="e.g. Everyone likes it"></label>
+      <button class="btn ghost" type="submit">Suggest Dish</button></form>
+    <div id="suggestionList"></div>
+  </section>
+  <section id="notifications" aria-labelledby="notifH">
+    <p class="kicker">Notifications</p><h2 id="notifH">Mess updates</h2>
+    <p class="muted">Menu changes, Agrees on your reviews and management responses. Unread notifications are marked “Unread”.</p>
+    <button class="btn ghost" id="markReadBtn" type="button">Mark All Read</button>
+    <div id="notifList"><p class="muted">Login to see your notifications.</p></div>
+  </section>
+  <section id="manager" aria-labelledby="managerH">
+    <p class="kicker">Mess Management</p><h2 id="managerH">For the mess team</h2>
+    <p class="muted">Separate login for the mess team. Manager actions are checked on the server every time.</p>
+    <form id="managerLoginForm">
+      <label>Username <input name="student_id" required autocomplete="username"></label>
+      <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+      <button class="btn" type="submit">Login as Mess Management</button></form>
+    <div id="managerPanel" hidden>
+      <p><b>Logged in as Mess Management.</b> <button class="btn ghost" id="managerLogoutBtn" type="button">Logout</button></p>
+      <div id="analyticsBox" class="muted"></div>
+      <h3>Add a dish</h3>
+      <form id="addDishForm">
+        <label>Day <select name="day" id="mgrDay"></select></label>
+        <label>Meal <select name="meal"><option>Breakfast</option><option>Lunch</option><option>Snacks</option><option>Dinner</option></select></label>
+        <label>Dish name <input name="name" required></label>
+        <label>Ingredients <input name="ingredients" placeholder="Paneer (milk), onion, tomato, basic spices"></label>
+        <label>Masalas <input name="masalas" placeholder="Basic spices (indicative)"></label>
+        <button class="btn" type="submit">Add Dish &amp; Notify Students</button></form>
+      <h3>Edit / delete dishes, mark unavailable</h3>
+      <p class="muted">Use the Edit, Delete and Available controls next to each dish in the Menu section above (visible when logged in as management).</p>
+      <h3>Change meal timing</h3>
+      <form id="timingForm">
+        <label>Days <select name="day_type"><option value="working">All working days</option><option value="holiday">On holidays / including Saturday &amp; Sunday</option></select></label>
+        <label>Meal <select name="meal"><option>Breakfast</option><option>Lunch</option><option>Snacks</option><option>Dinner</option></select></label>
+        <label>New timing <input name="timing" required placeholder="e.g. 12:00 PM to 02:30 PM"></label>
+        <button class="btn ghost" type="submit">Save Timing</button></form>
+      <h3>Meal cancellation / announcement</h3>
+      <form id="mealStatusForm">
+        <label>Day <select name="day" id="statusDay"></select></label>
+        <label>Meal <select name="meal"><option>Breakfast</option><option>Lunch</option><option>Snacks</option><option>Dinner</option></select></label>
+        <label class="check"><input type="checkbox" name="cancelled"> Mark this meal cancelled</label>
+        <label>Announcement <input name="announcement" placeholder="e.g. Dinner will be late today"></label>
+        <button class="btn ghost" type="submit">Publish Announcement</button></form>
+      <h3>Issue a password recovery code</h3>
+      <p class="muted">For a student who lost their recovery code. The new code is shown
+      once — give it to the student in person. Their old code stops working.</p>
+      <form id="resetCodeForm">
+        <label>Student ID <input name="student_id" required></label>
+        <button class="btn ghost" type="submit">Issue Recovery Code</button></form>
+      <p id="managerRecoveryBox" class="ok" role="status" hidden></p>
+      <h3>Database backup</h3>
+      <p class="muted">Creates a timestamped backup of the database in the backups folder
+      (newest 10 are kept).</p>
+      <button class="btn ghost" id="backupBtn" type="button">Back Up Database Now</button>
+      <h3>Reported reviews (moderation)</h3><div id="reportedList" class="muted"></div>
+      <h3>Complaints</h3><div id="managerComplaints" class="muted"></div>
+      <h3>Activity log</h3><div id="activityList" class="muted"></div>
+    </div>
+  </section>
+  <section aria-labelledby="faqH">
+    <p class="kicker">Help</p><h2 id="faqH">FAQ, contact &amp; privacy</h2>
+    <details><summary>Are reviews really anonymous?</summary><p class="muted">Yes. Reviews show only as “Anonymous student”.</p></details>
+    <details><summary>How is the leaderboard calculated?</summary><p class="muted">Average rating = total stars ÷ number of ratings, from reviews in the database.</p></details>
+    <details><summary>What if a dish is badly reviewed?</summary><p class="muted">Low-rated dishes are flagged to mess management, who can respond and update complaint status.</p></details>
+    <p class="muted"><b>Contact mess management:</b> use the complaint form above, or visit the mess office during meal timings.</p>
+    <p class="muted"><b>Privacy:</b> passwords and recovery codes are stored hashed, never in plain text. Keep your recovery code safe — it is shown only once, when you register and after each reset. Reviews, complaints and notifications are stored in the UMess database so they are shared between students and management.</p>
+  </section>
+</main>
+<footer class="footer"><b>UMESS — Your Smart Mess Companion</b><br>
+Chitkara University, Punjab · NGH Hostel Mess — real weekly menu and timings.<br>
+<a href="#menu">Menu</a> · <a href="#reviews">Reviews</a> · <a href="#faqH">Help &amp; Privacy</a></footer>
+<script src="/static/js/script.js"></script>
+</body></html>
