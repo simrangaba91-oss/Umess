@@ -7,7 +7,7 @@ UMess is a Python Flask and SQLite web application for the Chitkara University h
 **Roll Number of student 1:**  2610994024 
 **Roll Number of student 2:**  2610994022
 **University:** Chitkara University, Punjab
-
+**Course:** BE CE(York University)
 ## Features
 
 - Real weekly mess menu, Monday to Sunday — breakfast, lunch, snacks and dinner
