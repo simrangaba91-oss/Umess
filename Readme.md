@@ -14,6 +14,11 @@ UMess is a Python Flask and SQLite web application for the Chitkara University h
 
 **Course:** BE CE (York University)  
 
+## Screenshots
+
+### Homepage
+
+![UMess Homepage](static/images/websitefrontpage.png)
 
 ## Features
 
