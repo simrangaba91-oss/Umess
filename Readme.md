@@ -118,7 +118,6 @@ Mess Management can also create a backup from the website using the
 "Back Up Database Now" button in the Mess Management section.
 
 ### Restore a Backup
-
 1. Stop the website with `Ctrl + C`.
 2. Copy the backup file you want to restore.
 3. Rename the copy to `umess.db` and place it in the UMess folder,
@@ -172,3 +171,10 @@ python3 tests/test_app.py
 - The secret key comes from the `UMESS_SECRET` environment variable.
 - Flask debug mode is off by default.
 - The database file `umess.db` is ignored by Git and is not uploaded to GitHub.
+
+## Troubleshooting
+
+- If port 5000 is already in use, run `UMESS_PORT=5001 python3 app.py`.
+- If you see a secret-key warning, set `UMESS_SECRET` before starting the app.
+- If a student forgets the password, use the recovery code saved during registration.
+- Before resetting the menu, first run `python3 app.py backup`.
