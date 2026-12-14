@@ -64,7 +64,7 @@ UMess/
 Install Flask:
 
 ```bash
-pip3 install flask
+pip3 install -r requirements.txt 
 ```
 
 Create the first Mess Management account:
@@ -148,14 +148,6 @@ python3 app.py
 | Lunch | 12:30 PM to 02:30 PM |
 | Snacks | 05:00 PM to 05:30 PM |
 | Dinner | 07:30 PM to 09:00 PM |
-
-## Database Backup
-
-```bash
-python3 app.py backup
-```
-
-Backups are saved in the `backups/` folder. The latest 10 backups are kept.
 
 ## Update the Menu
 
